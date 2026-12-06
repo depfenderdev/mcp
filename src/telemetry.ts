@@ -37,6 +37,7 @@ export function initMcpTelemetry(): void {
         '@opentelemetry/instrumentation-fs': { enabled: false },
         '@opentelemetry/instrumentation-dns': { enabled: false },
         '@opentelemetry/instrumentation-net': { enabled: false },
+        '@opentelemetry/instrumentation-host-metrics': { enabled: false },
       }),
     ],
   });
