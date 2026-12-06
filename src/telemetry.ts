@@ -2,7 +2,7 @@ import { NodeSDK } from '@opentelemetry/sdk-node';
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-http';
 import { resourceFromAttributes } from '@opentelemetry/resources';
 import { ATTR_SERVICE_NAME, ATTR_SERVICE_VERSION } from '@opentelemetry/semantic-conventions';
-import { SimpleSpanProcessor } from '@opentelemetry/sdk-trace-base';
+import { SimpleSpanProcessor } from '@opentelemetry/sdk-trace';
 import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentations-node';
 
 let sdk: NodeSDK | undefined;
@@ -24,12 +24,12 @@ export function initMcpTelemetry(): void {
       [ATTR_SERVICE_VERSION]: '0.1.0',
     }),
     spanProcessors: [
-      new SimpleSpanProcessor(
-        new OTLPTraceExporter({
+      new SimpleSpanProcessor({
+        exporter: new OTLPTraceExporter({
           url: `${endpoint}/v1/traces`,
           headers: otlpHeaders,
-        })
-      ),
+        }),
+      }),
     ],
     instrumentations: [
       getNodeAutoInstrumentations({
@@ -37,6 +37,7 @@ export function initMcpTelemetry(): void {
         '@opentelemetry/instrumentation-fs': { enabled: false },
         '@opentelemetry/instrumentation-dns': { enabled: false },
         '@opentelemetry/instrumentation-net': { enabled: false },
+        '@opentelemetry/instrumentation-host-metrics': { enabled: false },
       }),
     ],
   });
